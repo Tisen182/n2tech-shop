@@ -1,0 +1,13 @@
+node_modules
+__pycache__
+*.pyc
+.venv
+venv
+.env
+.antigravitycli
+test_api.py
+test_auth_full.py
+test_registration.py
+check_users.py
+.env.example
+

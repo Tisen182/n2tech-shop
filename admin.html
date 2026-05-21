@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard - N2TECH SHOP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/products.css"/>
+  <style>
+    .admin-section { padding: 40px 0; min-height: 60vh; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    #products-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo" style="font-style: italic;">N2<span>TECH</span></a>
+    <nav class="nav-actions">
+      <a href="index.html">Back to Shop</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container admin-section">
+    <div class="admin-header">
+        <h1>Admin Dashboard</h1>
+        <button id="add-product-btn" class="btn btn-primary" onclick="openProductModal()">Add New Product</button>
+    </div>
+    <section id="products-management">
+        <div id="products-list"></div>
+    </section>
+</main>
+
+<!-- Modal -->
+<div id="product-modal" class="modal hidden">
+    <div class="modal-content">
+        <h2 id="modal-title">Add Product</h2>
+        <form id="product-form">
+            <input type="hidden" id="product-id"/>
+            <input type="text" id="product-name" placeholder="Name" required/>
+            <input type="text" id="product-brand" placeholder="Brand" required/>
+            <input type="text" id="product-category" placeholder="Category" required/>
+            <input type="number" id="product-price" placeholder="Price" step="0.01" required/>
+            
+            <label for="product-img">Product Image</label>
+            <input type="file" id="product-img-file" accept="image/*"/>
+            
+            <textarea id="product-description" placeholder="Short Description" required></textarea>
+            <textarea id="product-long-description" placeholder="Long Description"></textarea>
+            <input type="text" id="product-features" placeholder="Features (comma separated)"/>
+            <textarea id="product-specs" placeholder="Specs (JSON format: {'Key': 'Value'})"></textarea>
+            
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Product</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 10000; }
+    .modal.hidden { display: none; }
+    .modal-content { background: white; padding: 30px; border-radius: 12px; width: 100%; max-width: 500px; }
+    .modal-content input, .modal-content textarea { width: 100%; margin-bottom: 15px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+</style>
+
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "n2tech",
+  "version": "1.0.0",
+  "description": "N2TECH SHOP",
+  "main": "index.js",
+  "scripts": {
+    "start": "concurrently \"npm run start:frontend\" \"npm run start:backend\"",
+    "start:frontend": "npx http-server ./ -p 3000 -c-1",
+    "start:backend": "cd backend && .venv\\Scripts\\uvicorn.exe main:app --reload --port 8000",
+    "install:all": "npm install && cd backend && python -m venv .venv && .venv\\Scripts\\pip install -r requirements.txt",
+    "db:seed": "cd backend && .venv\\Scripts\\python seed.py && .venv\\Scripts\\python seed_users.py"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2",
+    "http-server": "^14.1.1"
+  }
+}
